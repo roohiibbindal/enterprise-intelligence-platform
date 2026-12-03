@@ -101,7 +101,6 @@ See [docs/milestone_12_docker.md](docs/milestone_12_docker.md).
 | [M10 UI](docs/milestone_10_ui.md) | Streamlit interface |
 | [M11 Monitoring](docs/milestone_11_monitoring.md) | Drift, performance, live traffic, MLflow |
 | [M12 Docker](docs/milestone_12_docker.md) | Containers, CI, publishing to GitHub |
-| [Portfolio notes](docs/portfolio.md) | Resume bullets, interview talking points, limitations |
 
 ## Repository layout
 
