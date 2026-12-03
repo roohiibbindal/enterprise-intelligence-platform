@@ -50,7 +50,6 @@ Testing found three real problems, now fixed:
 | `docker-compose.yml` | `api` and `ui` services, health checks, mounted folders; optional `ollama` profile |
 | `.github/workflows/ci.yml` | Lint + tests + Docker build on every push and pull request |
 | `docs/architecture.md`, `docs/images/*.png` | Architecture diagrams |
-| `docs/portfolio.md` | Resume bullets, interview talking points, limitations |
 
 ## Part A — Run it in Docker
 
