@@ -1,0 +1,6 @@
+# Development-only tools, constrained to the runtime lock:
+#   uv pip compile requirements-dev.in -c requirements.txt (same flags as requirements.in) -o requirements-dev.txt
+pytest
+pytest-cov
+ruff
+ipykernel

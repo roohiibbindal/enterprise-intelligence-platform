@@ -1,0 +1,42 @@
+# --- secrets ---
+.env
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# --- tooling caches ---
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- data, models, runtime output (large or regenerable; folders kept via .gitkeep) ---
+data/**
+!data/**/
+!data/**/.gitkeep
+artifacts/**
+!artifacts/.gitkeep
+logs/**
+!logs/.gitkeep
+mlruns/
+mlartifacts/
+
+# reports/ IS committed (evaluation results belong in the repo),
+# except bulky intermediate files
+reports/**/*.parquet
+
+# --- OS / editor ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

@@ -1,0 +1,598 @@
+{
+  "built_at_utc": "2026-12-02T13:42:43+00:00",
+  "rows": {
+    "train": 58895,
+    "validation": 36605,
+    "test": 29137
+  },
+  "train_data_hash": "0a30099fd217",
+  "target_recall": 0.7,
+  "champion": "logreg",
+  "registered_version": "1",
+  "models": [
+    {
+      "name": "baseline_prior",
+      "description": "Always predicts the training relief rate (floor every model must beat)",
+      "feature_kind": "categorical_only",
+      "best_params": {},
+      "threshold": 0.1733423889973682,
+      "val_metrics": {
+        "pr_auc": 0.165332604835405,
+        "roc_auc": 0.5,
+        "brier": 0.13806189125606608,
+        "precision": 0.165332604835405,
+        "recall": 1.0,
+        "f1": 0.2837517875143587,
+        "flagged_share": 1.0,
+        "top20_capture": 0.2050561797752809,
+        "base_rate": 0.165332604835405,
+        "threshold": 0.1733423889973682
+      },
+      "test_metrics": {
+        "pr_auc": 0.1908913065861276,
+        "roc_auc": 0.5,
+        "brier": 0.15475978016450573,
+        "precision": 0.1908913065861276,
+        "recall": 1.0,
+        "f1": 0.32058560765439925,
+        "flagged_share": 1.0,
+        "top20_capture": 0.1950737144911902,
+        "base_rate": 0.1908913065861276,
+        "threshold": 0.1733423889973682
+      },
+      "n_features": 634,
+      "search_seconds": 0.0,
+      "trials": [
+        {
+          "trial": 0,
+          "val_pr_auc": 0.16533,
+          "fit_seconds": 0.0
+        }
+      ],
+      "run_id": "b1f8cef6ba7746d6a7522b8ded19aab8",
+      "model_uri": "models:/m-34a92cc610654acc99ca1382fcacf12d"
+    },
+    {
+      "name": "logreg_categorical",
+      "description": "Logistic regression on intake categories and company only (no text)",
+      "feature_kind": "categorical_only",
+      "best_params": {
+        "C": 1.80599,
+        "class_weight": null
+      },
+      "threshold": 0.2255919553326007,
+      "val_metrics": {
+        "pr_auc": 0.5204272369138779,
+        "roc_auc": 0.8250304412890137,
+        "brier": 0.1068689072109275,
+        "precision": 0.3833348412195784,
+        "recall": 0.7000991407799074,
+        "f1": 0.4954106986261327,
+        "flagged_share": 0.3019532850703456,
+        "top20_capture": 0.5343688037012558,
+        "base_rate": 0.165332604835405,
+        "threshold": 0.2255919553326007
+      },
+      "test_metrics": {
+        "pr_auc": 0.4800245464693276,
+        "roc_auc": 0.7466240200603778,
+        "brier": 0.12983706963606018,
+        "precision": 0.39133831900881794,
+        "recall": 0.6303487953973391,
+        "f1": 0.48288685352248467,
+        "flagged_share": 0.30747846380890276,
+        "top20_capture": 0.4696152463142754,
+        "base_rate": 0.1908913065861276,
+        "threshold": 0.2255919553326007
+      },
+      "n_features": 634,
+      "search_seconds": 1.2,
+      "trials": [
+        {
+          "trial": 0,
+          "C": 0.47157,
+          "class_weight": null,
+          "val_pr_auc": 0.51921,
+          "fit_seconds": 0.2
+        },
+        {
+          "trial": 1,
+          "C": 0.150065,
+          "class_weight": "balanced",
+          "val_pr_auc": 0.50728,
+          "fit_seconds": 0.2
+        },
+        {
+          "trial": 2,
+          "C": 1.80599,
+          "class_weight": null,
+          "val_pr_auc": 0.52043,
+          "fit_seconds": 0.2
+        },
+        {
+          "trial": 3,
+          "C": 0.722859,
+          "class_weight": null,
+          "val_pr_auc": 0.51994,
+          "fit_seconds": 0.2
+        },
+        {
+          "trial": 4,
+          "C": 0.070812,
+          "class_weight": "balanced",
+          "val_pr_auc": 0.49349,
+          "fit_seconds": 0.2
+        },
+        {
+          "trial": 5,
+          "C": 0.369232,
+          "class_weight": "balanced",
+          "val_pr_auc": 0.51449,
+          "fit_seconds": 0.3
+        }
+      ],
+      "run_id": "b98a13abe79745119c457c8ad99a1960",
+      "model_uri": "models:/m-545638188e2f491a9c5ec8cfd0cc2228"
+    },
+    {
+      "name": "logreg",
+      "description": "Logistic regression on TF-IDF text + categories + narrative stats",
+      "feature_kind": "linear",
+      "best_params": {
+        "C": 0.47157,
+        "class_weight": null
+      },
+      "threshold": 0.225362555790891,
+      "val_metrics": {
+        "pr_auc": 0.545130958449002,
+        "roc_auc": 0.8344673193011942,
+        "brier": 0.10395271011404761,
+        "precision": 0.4022977592100266,
+        "recall": 0.7000991407799074,
+        "f1": 0.5109744331886156,
+        "flagged_share": 0.2877202567955197,
+        "top20_capture": 0.5589887640449438,
+        "base_rate": 0.165332604835405,
+        "threshold": 0.225362555790891
+      },
+      "test_metrics": {
+        "pr_auc": 0.5016070383464204,
+        "roc_auc": 0.7565619453014566,
+        "brier": 0.12705880673274308,
+        "precision": 0.4090104965208161,
+        "recall": 0.6235167206040992,
+        "f1": 0.4939819101203618,
+        "flagged_share": 0.2910045646428939,
+        "top20_capture": 0.4937072995325423,
+        "base_rate": 0.1908913065861276,
+        "threshold": 0.225362555790891
+      },
+      "n_features": 30640,
+      "search_seconds": 131.5,
+      "trials": [
+        {
+          "trial": 0,
+          "C": 0.47157,
+          "class_weight": null,
+          "val_pr_auc": 0.54513,
+          "fit_seconds": 21.3
+        },
+        {
+          "trial": 1,
+          "C": 0.150065,
+          "class_weight": "balanced",
+          "val_pr_auc": 0.53051,
+          "fit_seconds": 15.2
+        },
+        {
+          "trial": 2,
+          "C": 1.80599,
+          "class_weight": null,
+          "val_pr_auc": 0.53825,
+          "fit_seconds": 35.2
+        },
+        {
+          "trial": 3,
+          "C": 0.722859,
+          "class_weight": null,
+          "val_pr_auc": 0.54512,
+          "fit_seconds": 24.4
+        },
+        {
+          "trial": 4,
+          "C": 0.070812,
+          "class_weight": "balanced",
+          "val_pr_auc": 0.51477,
+          "fit_seconds": 11.7
+        },
+        {
+          "trial": 5,
+          "C": 0.369232,
+          "class_weight": "balanced",
+          "val_pr_auc": 0.53848,
+          "fit_seconds": 23.7
+        }
+      ],
+      "run_id": "b6059ec9c14a466e8c0e380bd41cd5e5",
+      "model_uri": "models:/m-748422584fe14f1494e2a16876c7b361"
+    },
+    {
+      "name": "random_forest",
+      "description": "Random forest on a compact TF-IDF vocabulary + categories + stats",
+      "feature_kind": "tree",
+      "best_params": {
+        "min_samples_leaf": 3,
+        "max_features": "sqrt",
+        "max_depth": 40,
+        "class_weight": null
+      },
+      "threshold": 0.18466221676116473,
+      "val_metrics": {
+        "pr_auc": 0.5045173065443873,
+        "roc_auc": 0.7991366416054586,
+        "brier": 0.11413058460152756,
+        "precision": 0.35334834459177716,
+        "recall": 0.7000991407799074,
+        "f1": 0.4696558222025162,
+        "flagged_share": 0.3275781996994946,
+        "top20_capture": 0.5323859881031064,
+        "base_rate": 0.165332604835405,
+        "threshold": 0.18466221676116473
+      },
+      "test_metrics": {
+        "pr_auc": 0.4681226202745118,
+        "roc_auc": 0.7458795118976939,
+        "brier": 0.1341279509998695,
+        "precision": 0.36135325861353257,
+        "recall": 0.6260338007910824,
+        "f1": 0.45821818660350044,
+        "flagged_share": 0.33071352575762775,
+        "top20_capture": 0.4597267170082704,
+        "base_rate": 0.1908913065861276,
+        "threshold": 0.18466221676116473
+      },
+      "n_features": 3640,
+      "search_seconds": 640.2,
+      "trials": [
+        {
+          "trial": 0,
+          "min_samples_leaf": 10,
+          "max_features": "sqrt",
+          "max_depth": 40,
+          "class_weight": null,
+          "val_pr_auc": 0.4993,
+          "fit_seconds": 219.9
+        },
+        {
+          "trial": 1,
+          "min_samples_leaf": 10,
+          "max_features": "sqrt",
+          "max_depth": 40,
+          "class_weight": "balanced_subsample",
+          "val_pr_auc": 0.45211,
+          "fit_seconds": 198.2
+        },
+        {
+          "trial": 2,
+          "min_samples_leaf": 3,
+          "max_features": "sqrt",
+          "max_depth": 40,
+          "class_weight": null,
+          "val_pr_auc": 0.50452,
+          "fit_seconds": 222.1
+        }
+      ],
+      "run_id": "fdf3d086b65b4d7aab67a0f6e036a7b4",
+      "model_uri": "models:/m-90ccf0be5ec94f149c0497c818cbcb65"
+    },
+    {
+      "name": "lightgbm",
+      "description": "Gradient-boosted trees on a compact TF-IDF vocabulary + categories + stats",
+      "feature_kind": "tree",
+      "best_params": {
+        "colsample_bytree": 0.5,
+        "learning_rate": 0.128655,
+        "min_child_samples": 20,
+        "num_leaves": 31,
+        "reg_lambda": 0.0,
+        "scale_pos_weight": 2.0,
+        "subsample": 1.0
+      },
+      "threshold": 0.3201696132209013,
+      "val_metrics": {
+        "pr_auc": 0.5406010514021599,
+        "roc_auc": 0.825378067851669,
+        "brier": 0.11230246899594083,
+        "precision": 0.39256925785231167,
+        "recall": 0.7000991407799074,
+        "f1": 0.5030572870287919,
+        "flagged_share": 0.2948504302690889,
+        "top20_capture": 0.5500660938532717,
+        "base_rate": 0.165332604835405,
+        "threshold": 0.3201696132209013
+      },
+      "test_metrics": {
+        "pr_auc": 0.4965465154577375,
+        "roc_auc": 0.7444736228986041,
+        "brier": 0.134858957073381,
+        "precision": 0.39278807871686955,
+        "recall": 0.6208198489751888,
+        "f1": 0.4811537657632551,
+        "flagged_share": 0.30171259910079967,
+        "top20_capture": 0.48058252427184467,
+        "base_rate": 0.1908913065861276,
+        "threshold": 0.3201696132209013
+      },
+      "n_features": 3640,
+      "search_seconds": 1321.4,
+      "trials": [
+        {
+          "trial": 0,
+          "colsample_bytree": 0.8,
+          "learning_rate": 0.125191,
+          "min_child_samples": 100,
+          "num_leaves": 63,
+          "reg_lambda": 10.0,
+          "scale_pos_weight": 1.0,
+          "subsample": 0.7,
+          "val_pr_auc": 0.49273,
+          "fit_seconds": 519.9,
+          "best_iteration": 56
+        },
+        {
+          "trial": 1,
+          "colsample_bytree": 0.8,
+          "learning_rate": 0.055829,
+          "min_child_samples": 100,
+          "num_leaves": 63,
+          "reg_lambda": 5.0,
+          "scale_pos_weight": 1.0,
+          "subsample": 1.0,
+          "val_pr_auc": 0.50515,
+          "fit_seconds": 313.5,
+          "best_iteration": 134
+        },
+        {
+          "trial": 2,
+          "colsample_bytree": 0.5,
+          "learning_rate": 0.022774,
+          "min_child_samples": 200,
+          "num_leaves": 127,
+          "reg_lambda": 1.0,
+          "scale_pos_weight": 2.0,
+          "subsample": 0.9,
+          "val_pr_auc": 0.45987,
+          "fit_seconds": 158.9,
+          "best_iteration": 247
+        },
+        {
+          "trial": 3,
+          "colsample_bytree": 0.3,
+          "learning_rate": 0.082892,
+          "min_child_samples": 50,
+          "num_leaves": 31,
+          "reg_lambda": 0.0,
+          "scale_pos_weight": 1.0,
+          "subsample": 0.7,
+          "val_pr_auc": 0.53598,
+          "fit_seconds": 38.4,
+          "best_iteration": 142
+        },
+        {
+          "trial": 4,
+          "colsample_bytree": 0.8,
+          "learning_rate": 0.081824,
+          "min_child_samples": 50,
+          "num_leaves": 127,
+          "reg_lambda": 10.0,
+          "scale_pos_weight": 4.0,
+          "subsample": 0.9,
+          "val_pr_auc": 0.53498,
+          "fit_seconds": 125.8,
+          "best_iteration": 114
+        },
+        {
+          "trial": 5,
+          "colsample_bytree": 0.5,
+          "learning_rate": 0.121957,
+          "min_child_samples": 100,
+          "num_leaves": 127,
+          "reg_lambda": 5.0,
+          "scale_pos_weight": 1.0,
+          "subsample": 1.0,
+          "val_pr_auc": 0.4993,
+          "fit_seconds": 70.9,
+          "best_iteration": 53
+        },
+        {
+          "trial": 6,
+          "colsample_bytree": 0.3,
+          "learning_rate": 0.081017,
+          "min_child_samples": 20,
+          "num_leaves": 15,
+          "reg_lambda": 5.0,
+          "scale_pos_weight": 2.0,
+          "subsample": 0.7,
+          "val_pr_auc": 0.53753,
+          "fit_seconds": 43.6,
+          "best_iteration": 275
+        },
+        {
+          "trial": 7,
+          "colsample_bytree": 0.5,
+          "learning_rate": 0.128655,
+          "min_child_samples": 20,
+          "num_leaves": 31,
+          "reg_lambda": 0.0,
+          "scale_pos_weight": 2.0,
+          "subsample": 1.0,
+          "val_pr_auc": 0.5406,
+          "fit_seconds": 50.4,
+          "best_iteration": 153
+        }
+      ],
+      "run_id": "1a4ade906a564453bdd0b41bef596399",
+      "model_uri": "models:/m-ed3ed814cdfa4192bccc6c36b3c00e25"
+    }
+  ],
+  "shap_top_features": [
+    {
+      "feature": "company = Block, Inc.",
+      "mean_abs_shap": 0.2087,
+      "mean_shap": -0.00837
+    },
+    {
+      "feature": "company = BANK OF AMERICA, NATIONAL ASSOCIATION",
+      "mean_abs_shap": 0.14482,
+      "mean_shap": 0.01049
+    },
+    {
+      "feature": "company = CITIBANK, N.A.",
+      "mean_abs_shap": 0.14085,
+      "mean_shap": -0.00503
+    },
+    {
+      "feature": "company = Paypal Holdings, Inc",
+      "mean_abs_shap": 0.12825,
+      "mean_shap": -0.00265
+    },
+    {
+      "feature": "company = WELLS FARGO & COMPANY",
+      "mean_abs_shap": 0.0937,
+      "mean_shap": 0.00469
+    },
+    {
+      "feature": "company = CL Holdings LLC",
+      "mean_abs_shap": 0.08804,
+      "mean_shap": -0.01283
+    },
+    {
+      "feature": "issue = Managing an account",
+      "mean_abs_shap": 0.08703,
+      "mean_shap": -0.00609
+    },
+    {
+      "feature": "company = ENCORE CAPITAL GROUP INC.",
+      "mean_abs_shap": 0.08433,
+      "mean_shap": 0.00013
+    },
+    {
+      "feature": "product = Mortgage",
+      "mean_abs_shap": 0.08373,
+      "mean_shap": -0.00125
+    },
+    {
+      "feature": "company = Resurgent Capital Services L.P.",
+      "mean_abs_shap": 0.08338,
+      "mean_shap": -0.00295
+    },
+    {
+      "feature": "sub product = Checking account",
+      "mean_abs_shap": 0.07863,
+      "mean_shap": 0.00536
+    },
+    {
+      "feature": "company = TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+      "mean_abs_shap": 0.07628,
+      "mean_shap": -0.0127
+    },
+    {
+      "feature": "company = CAPITAL ONE FINANCIAL CORPORATION",
+      "mean_abs_shap": 0.07442,
+      "mean_shap": 0.00316
+    },
+    {
+      "feature": "company = Portfolio Recovery Associates, LLC",
+      "mean_abs_shap": 0.07195,
+      "mean_shap": -0.01103
+    },
+    {
+      "feature": "product = Money transfer, virtual currency, or money service",
+      "mean_abs_shap": 0.0654,
+      "mean_shap": 0.00315
+    },
+    {
+      "feature": "company = Kriya Capital, LLC",
+      "mean_abs_shap": 0.06221,
+      "mean_shap": -0.00933
+    },
+    {
+      "feature": "log word count",
+      "mean_abs_shap": 0.05944,
+      "mean_shap": 0.00899
+    },
+    {
+      "feature": "company = Bread Financial Holdings, Inc.",
+      "mean_abs_shap": 0.05637,
+      "mean_shap": 0.00922
+    },
+    {
+      "feature": "company = NAVY FEDERAL CREDIT UNION",
+      "mean_abs_shap": 0.05535,
+      "mean_shap": 0.0104
+    },
+    {
+      "feature": "company = EQUIFAX, INC.",
+      "mean_abs_shap": 0.05108,
+      "mean_shap": -0.00963
+    }
+  ],
+  "test_company_calibration_gaps": [
+    {
+      "group": "CL Holdings LLC",
+      "rows": 489,
+      "predicted": 0.006,
+      "observed": 0.933,
+      "gap": 0.927
+    },
+    {
+      "group": "CAINE & WEINER COMPANY, INC.",
+      "rows": 115,
+      "predicted": 0.018,
+      "observed": 0.617,
+      "gap": 0.6
+    },
+    {
+      "group": "T.S. Holdings",
+      "rows": 114,
+      "predicted": 0.052,
+      "observed": 0.561,
+      "gap": 0.509
+    },
+    {
+      "group": "Experian Information Solutions Inc.",
+      "rows": 264,
+      "predicted": 0.009,
+      "observed": 0.239,
+      "gap": 0.229
+    },
+    {
+      "group": "ENCORE CAPITAL GROUP INC.",
+      "rows": 478,
+      "predicted": 0.405,
+      "observed": 0.199,
+      "gap": -0.206
+    },
+    {
+      "group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+      "rows": 186,
+      "predicted": 0.631,
+      "observed": 0.452,
+      "gap": -0.18
+    },
+    {
+      "group": "HUNTINGTON NATIONAL BANK, THE",
+      "rows": 132,
+      "predicted": 0.318,
+      "observed": 0.485,
+      "gap": 0.167
+    },
+    {
+      "group": "PNC Bank N.A.",
+      "rows": 216,
+      "predicted": 0.065,
+      "observed": 0.19,
+      "gap": 0.125
+    }
+  ]
+}

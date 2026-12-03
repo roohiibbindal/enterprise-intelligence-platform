@@ -1,0 +1,398 @@
+{
+  "built_at_utc": "2026-12-02T15:50:08+00:00",
+  "rows": {
+    "train": 60000,
+    "validation": 37423,
+    "test": 29982
+  },
+  "champion": "tfidf_linearsvc",
+  "models": [
+    {
+      "name": "tfidf_linearsvc",
+      "best_params": {
+        "C": 0.3,
+        "class_weight": "balanced"
+      },
+      "val_macro_f1": 0.7522644350482517,
+      "test": {
+        "macro_f1": 0.751142697700639,
+        "weighted_f1": 0.8286363702183805,
+        "accuracy": 0.8280301514241879,
+        "top2_accuracy": 0.9221866453205256,
+        "per_class": [
+          {
+            "product": "Checking or savings account",
+            "precision": 0.8000317662007624,
+            "recall": 0.7987630827783063,
+            "f1": 0.7993969211236311,
+            "support": 6306
+          },
+          {
+            "product": "Credit card",
+            "precision": 0.8616593567251462,
+            "recall": 0.8156028368794326,
+            "f1": 0.837998755887319,
+            "support": 5781
+          },
+          {
+            "product": "Debt collection",
+            "precision": 0.9100012517211166,
+            "recall": 0.8998638445352147,
+            "f1": 0.9049041573313418,
+            "support": 8079
+          },
+          {
+            "product": "Debt or credit management",
+            "precision": 0.48360655737704916,
+            "recall": 0.40273037542662116,
+            "f1": 0.43947858472998136,
+            "support": 293
+          },
+          {
+            "product": "Money transfer, virtual currency, or money service",
+            "precision": 0.667989417989418,
+            "recall": 0.7329462989840348,
+            "f1": 0.698961937716263,
+            "support": 2756
+          },
+          {
+            "product": "Mortgage",
+            "precision": 0.931572109138155,
+            "recall": 0.941768826619965,
+            "f1": 0.9366427171783148,
+            "support": 2284
+          },
+          {
+            "product": "Payday loan, title loan, personal loan, or advance loan",
+            "precision": 0.6416482707873437,
+            "recall": 0.6780715396578538,
+            "f1": 0.6593572778827977,
+            "support": 1286
+          },
+          {
+            "product": "Prepaid card",
+            "precision": 0.48842592592592593,
+            "recall": 0.4929906542056075,
+            "f1": 0.4906976744186046,
+            "support": 428
+          },
+          {
+            "product": "Student loan",
+            "precision": 0.9129263913824057,
+            "recall": 0.904,
+            "f1": 0.9084412684234033,
+            "support": 1125
+          },
+          {
+            "product": "Vehicle loan or lease",
+            "precision": 0.8118187033849684,
+            "recall": 0.860705596107056,
+            "f1": 0.8355476823147328,
+            "support": 1644
+          }
+        ]
+      },
+      "trials": [
+        {
+          "C": 0.3,
+          "class_weight": null,
+          "val_macro_f1": 0.73375
+        },
+        {
+          "C": 0.3,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.75226
+        },
+        {
+          "C": 1.0,
+          "class_weight": null,
+          "val_macro_f1": 0.73626
+        },
+        {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.74152
+        },
+        {
+          "C": 3.0,
+          "class_weight": null,
+          "val_macro_f1": 0.72205
+        },
+        {
+          "C": 3.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.72321
+        },
+        {
+          "C": 10.0,
+          "class_weight": null,
+          "val_macro_f1": 0.70033
+        },
+        {
+          "C": 10.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.70496
+        }
+      ],
+      "fit_seconds": 280.8
+    },
+    {
+      "name": "tfidf_logreg",
+      "best_params": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "val_macro_f1": 0.7409402007984301,
+      "test": {
+        "macro_f1": 0.7409237906471874,
+        "weighted_f1": 0.8216138654673545,
+        "accuracy": 0.8186245080381562,
+        "top2_accuracy": 0.9265559335601361,
+        "per_class": [
+          {
+            "product": "Checking or savings account",
+            "precision": 0.8042629352424341,
+            "recall": 0.7838566444655883,
+            "f1": 0.7939286861548346,
+            "support": 6306
+          },
+          {
+            "product": "Credit card",
+            "precision": 0.8544131028207461,
+            "recall": 0.8121432278152568,
+            "f1": 0.832742107130188,
+            "support": 5781
+          },
+          {
+            "product": "Debt collection",
+            "precision": 0.9186197916666666,
+            "recall": 0.8732516400544622,
+            "f1": 0.895361380798274,
+            "support": 8079
+          },
+          {
+            "product": "Debt or credit management",
+            "precision": 0.35714285714285715,
+            "recall": 0.44368600682593856,
+            "f1": 0.395738203957382,
+            "support": 293
+          },
+          {
+            "product": "Money transfer, virtual currency, or money service",
+            "precision": 0.6504452926208651,
+            "recall": 0.7420174165457184,
+            "f1": 0.6932203389830508,
+            "support": 2756
+          },
+          {
+            "product": "Mortgage",
+            "precision": 0.9297180043383948,
+            "recall": 0.9382661996497373,
+            "f1": 0.9339725430376988,
+            "support": 2284
+          },
+          {
+            "product": "Payday loan, title loan, personal loan, or advance loan",
+            "precision": 0.5951283739302172,
+            "recall": 0.702954898911353,
+            "f1": 0.6445632798573975,
+            "support": 1286
+          },
+          {
+            "product": "Prepaid card",
+            "precision": 0.442495126705653,
+            "recall": 0.530373831775701,
+            "f1": 0.4824654622741764,
+            "support": 428
+          },
+          {
+            "product": "Student loan",
+            "precision": 0.9277777777777778,
+            "recall": 0.8906666666666667,
+            "f1": 0.908843537414966,
+            "support": 1125
+          },
+          {
+            "product": "Vehicle loan or lease",
+            "precision": 0.8064516129032258,
+            "recall": 0.851581508515815,
+            "f1": 0.8284023668639053,
+            "support": 1644
+          }
+        ]
+      },
+      "trials": [
+        {
+          "C": 0.3,
+          "class_weight": null,
+          "val_macro_f1": 0.65552
+        },
+        {
+          "C": 0.3,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.71671
+        },
+        {
+          "C": 1.0,
+          "class_weight": null,
+          "val_macro_f1": 0.70908
+        },
+        {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.73334
+        },
+        {
+          "C": 3.0,
+          "class_weight": null,
+          "val_macro_f1": 0.72854
+        },
+        {
+          "C": 3.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.74094
+        },
+        {
+          "C": 10.0,
+          "class_weight": null,
+          "val_macro_f1": 0.73034
+        },
+        {
+          "C": 10.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.74048
+        }
+      ],
+      "fit_seconds": 210.8
+    },
+    {
+      "name": "minilm_logreg",
+      "best_params": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "val_macro_f1": 0.6939876090056285,
+      "test": {
+        "macro_f1": 0.6910763099908036,
+        "weighted_f1": 0.781636627009116,
+        "accuracy": 0.786171703021813,
+        "top2_accuracy": 0.910913214595424,
+        "per_class": [
+          {
+            "product": "Checking or savings account",
+            "precision": 0.7404740474047404,
+            "recall": 0.7827465905486838,
+            "f1": 0.7610237434474252,
+            "support": 6306
+          },
+          {
+            "product": "Credit card",
+            "precision": 0.777816655003499,
+            "recall": 0.7690710949662688,
+            "f1": 0.7734191528224754,
+            "support": 5781
+          },
+          {
+            "product": "Debt collection",
+            "precision": 0.8386057747613022,
+            "recall": 0.902339398440401,
+            "f1": 0.8693059861674219,
+            "support": 8079
+          },
+          {
+            "product": "Debt or credit management",
+            "precision": 0.7058823529411765,
+            "recall": 0.16382252559726962,
+            "f1": 0.2659279778393352,
+            "support": 293
+          },
+          {
+            "product": "Money transfer, virtual currency, or money service",
+            "precision": 0.6654006836308394,
+            "recall": 0.6357039187227866,
+            "f1": 0.6502133976619039,
+            "support": 2756
+          },
+          {
+            "product": "Mortgage",
+            "precision": 0.8934885726606295,
+            "recall": 0.9071803852889667,
+            "f1": 0.9002824245057571,
+            "support": 2284
+          },
+          {
+            "product": "Payday loan, title loan, personal loan, or advance loan",
+            "precision": 0.6403425309229306,
+            "recall": 0.5233281493001555,
+            "f1": 0.5759520753102267,
+            "support": 1286
+          },
+          {
+            "product": "Prepaid card",
+            "precision": 0.5745454545454546,
+            "recall": 0.3691588785046729,
+            "f1": 0.44950213371266,
+            "support": 428
+          },
+          {
+            "product": "Student loan",
+            "precision": 0.9207436399217221,
+            "recall": 0.8364444444444444,
+            "f1": 0.8765719608756404,
+            "support": 1125
+          },
+          {
+            "product": "Vehicle loan or lease",
+            "precision": 0.815464587394412,
+            "recall": 0.76338199513382,
+            "f1": 0.7885642475651901,
+            "support": 1644
+          }
+        ]
+      },
+      "trials": [
+        {
+          "C": 0.3,
+          "class_weight": null,
+          "val_macro_f1": 0.65787
+        },
+        {
+          "C": 0.3,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.65157
+        },
+        {
+          "C": 1.0,
+          "class_weight": null,
+          "val_macro_f1": 0.68318
+        },
+        {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.65343
+        },
+        {
+          "C": 3.0,
+          "class_weight": null,
+          "val_macro_f1": 0.69215
+        },
+        {
+          "C": 3.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.65388
+        },
+        {
+          "C": 10.0,
+          "class_weight": null,
+          "val_macro_f1": 0.69399
+        },
+        {
+          "C": 10.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.64983
+        }
+      ],
+      "fit_seconds": 71.9
+    }
+  ]
+}

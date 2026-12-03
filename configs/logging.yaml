@@ -1,0 +1,37 @@
+# Python logging dictConfig. eip.logging_setup fills in the file path and level at runtime.
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  console:
+    format: "%(asctime)s | %(levelname)-7s | %(name)s | %(message)s"
+    datefmt: "%H:%M:%S"
+  file:
+    format: "%(asctime)s | %(levelname)-7s | %(process)d | %(name)s:%(lineno)d | %(message)s"
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    formatter: console
+    stream: ext://sys.stdout
+  file:
+    class: logging.handlers.RotatingFileHandler
+    formatter: file
+    filename: PLACEHOLDER      # set per process, e.g. logs/api.log
+    maxBytes: 5242880          # 5 MB
+    backupCount: 3
+    encoding: utf-8
+
+loggers:
+  # Quieten chatty third-party libraries
+  urllib3: { level: WARNING }
+  httpx: { level: WARNING }
+  httpcore: { level: WARNING }
+  httpx2: { level: WARNING }
+  huggingface_hub: { level: WARNING }
+  matplotlib: { level: WARNING }
+  chromadb: { level: WARNING }
+
+root:
+  level: INFO
+  handlers: [console, file]

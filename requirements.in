@@ -1,0 +1,51 @@
+# Direct (top-level) runtime dependencies, one line per library we import.
+# requirements.txt is the fully pinned lock generated from this file:
+#
+#   uv pip compile requirements.in --universal --python-version 3.12 ^
+#     --index-url https://pypi.org/simple ^
+#     --extra-index-url https://download.pytorch.org/whl/cpu ^
+#     --index-strategy unsafe-best-match --emit-index-url --no-header ^
+#     -o requirements.txt
+#
+# Edit this file, then regenerate the lock. Never hand-edit requirements.txt.
+
+# --- data -------------------------------------------------------------------
+numpy
+pandas
+pyarrow
+scipy
+
+# --- classical ML + explainability ------------------------------------------
+scikit-learn
+lightgbm
+shap
+matplotlib
+joblib
+
+# --- deep learning + embeddings (CPU build of torch via the PyTorch index) ---
+torch
+sentence-transformers
+
+# --- NLP --------------------------------------------------------------------
+spacy
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+
+# --- RAG: document parsing + vector store -----------------------------------
+pypdf
+python-docx
+chromadb
+
+# --- API + UI ---------------------------------------------------------------
+fastapi
+uvicorn
+python-multipart
+streamlit
+httpx
+
+# --- config, MLOps, utilities -----------------------------------------------
+pydantic
+pydantic-settings
+pyyaml
+mlflow
+psutil
+tqdm

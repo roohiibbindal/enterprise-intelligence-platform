@@ -1,0 +1,137 @@
+{
+  "built_at_utc": "2026-12-02T10:05:40+00:00",
+  "config": {
+    "exclude_products": [
+      "Credit reporting or other personal consumer reports"
+    ],
+    "min_informative_words": 5,
+    "max_train_rows": 60000,
+    "random_seed": 42
+  },
+  "ingest": [
+    {
+      "file": "CCDB_Export_13_September_2025_through_October_2025.zip",
+      "rows_total": 1023636,
+      "rows_with_narrative": 157821,
+      "date_min": "2025-09-01",
+      "date_max": "2025-10-31"
+    },
+    {
+      "file": "CCDB_Export_14_November_2025_through_December_2025.zip",
+      "rows_total": 1009132,
+      "rows_with_narrative": 134641,
+      "date_min": "2025-11-01",
+      "date_max": "2025-12-31"
+    },
+    {
+      "file": "CCDB_Export_15_January_2026_through_February_2026.zip",
+      "rows_total": 1038383,
+      "rows_with_narrative": 34351,
+      "date_min": "2026-01-01",
+      "date_max": "2026-02-28"
+    },
+    {
+      "file": "CCDB_Export_16_March_2026.zip",
+      "rows_total": 614945,
+      "rows_with_narrative": 21640,
+      "date_min": "2026-03-01",
+      "date_max": "2026-03-31"
+    },
+    {
+      "file": "CCDB_Export_17_April_2026.zip",
+      "rows_total": 618293,
+      "rows_with_narrative": 21052,
+      "date_min": "2026-04-01",
+      "date_max": "2026-04-30"
+    },
+    {
+      "file": "CCDB_Export_18_May_2026.zip",
+      "rows_total": 619940,
+      "rows_with_narrative": 17528,
+      "date_min": "2026-05-01",
+      "date_max": "2026-05-31"
+    },
+    {
+      "file": "CCDB_Export_19_June_2026.zip",
+      "rows_total": 620794,
+      "rows_with_narrative": 16820,
+      "date_min": "2026-06-01",
+      "date_max": "2026-06-30"
+    },
+    {
+      "file": "CCDB_Export_20_July_2026.zip",
+      "rows_total": 672036,
+      "rows_with_narrative": 10002,
+      "date_min": "2026-07-01",
+      "date_max": "2026-07-29"
+    }
+  ],
+  "funnel": {
+    "raw_rows": 6217159,
+    "rows_with_narrative": 413855,
+    "after_cleaning": 198285,
+    "after_dedup": 180002,
+    "train_rows_before_cap": 103640
+  },
+  "dropped": {
+    "excluded_product": 215520,
+    "too_few_informative_words": 50,
+    "invalid_date_or_id": 0,
+    "duplicate_complaint_id": 0,
+    "duplicate_narrative": 18283,
+    "outside_split_windows": 0
+  },
+  "splits": {
+    "train": {
+      "rows": 60000,
+      "date_min": "2025-09-01",
+      "date_max": "2026-02-28",
+      "rows_with_target": 58895,
+      "relief_rate": 0.1733,
+      "products": 10,
+      "companies": 1952,
+      "median_words": 169
+    },
+    "validation": {
+      "rows": 37423,
+      "date_min": "2026-03-01",
+      "date_max": "2026-04-30",
+      "rows_with_target": 36605,
+      "relief_rate": 0.1653,
+      "products": 10,
+      "companies": 1539,
+      "median_words": 188
+    },
+    "test": {
+      "rows": 29982,
+      "date_min": "2026-05-01",
+      "date_max": "2026-06-30",
+      "rows_with_target": 29137,
+      "relief_rate": 0.1909,
+      "products": 10,
+      "companies": 1413,
+      "median_words": 198
+    },
+    "prod_stream": {
+      "rows": 8957,
+      "date_min": "2026-07-01",
+      "date_max": "2026-07-29",
+      "rows_with_target": 8732,
+      "relief_rate": 0.1955,
+      "products": 10,
+      "companies": 744,
+      "median_words": 199
+    }
+  },
+  "leakage_check": {
+    "passed": true,
+    "overlaps": {
+      "train~validation": 0,
+      "train~test": 0,
+      "train~prod_stream": 0,
+      "validation~test": 0,
+      "validation~prod_stream": 0,
+      "test~prod_stream": 0
+    }
+  }
+}

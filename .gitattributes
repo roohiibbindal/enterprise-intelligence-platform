@@ -1,0 +1,10 @@
+# Normalize line endings: LF in the repo, native on checkout.
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh  text eol=lf
+*.ipynb text eol=lf
+*.png binary
+*.pdf binary
+*.docx binary
+*.zip binary

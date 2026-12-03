@@ -1,0 +1,132 @@
+{
+  "sample_rows": 1000,
+  "narratives_per_second": 53.7,
+  "share_with_entity": {
+    "MONEY": 0.499,
+    "REGULATION": 0.18,
+    "ACCOUNT_TYPE": 0.324,
+    "ORG": 0.696
+  },
+  "entities_per_narrative": {
+    "MONEY": 1.694,
+    "REGULATION": 0.508,
+    "ACCOUNT_TYPE": 0.754,
+    "ORG": 3.47
+  },
+  "top_regulations": [
+    [
+      "FCRA",
+      188
+    ],
+    [
+      "FDCPA",
+      144
+    ],
+    [
+      "Regulation E (EFTA)",
+      64
+    ],
+    [
+      "TILA / Regulation Z",
+      26
+    ],
+    [
+      "FCBA",
+      24
+    ],
+    [
+      "UDAAP",
+      14
+    ],
+    [
+      "GLBA",
+      11
+    ],
+    [
+      "RESPA",
+      11
+    ],
+    [
+      "SCRA",
+      9
+    ],
+    [
+      "ECOA",
+      8
+    ]
+  ],
+  "regulation_share_by_product": {
+    "Debt or credit management": 0.5455,
+    "Debt collection": 0.3368,
+    "Mortgage": 0.1688,
+    "Payday loan, title loan, personal loan, or advance loan": 0.1622,
+    "Vehicle loan or lease": 0.1207,
+    "Student loan": 0.1176,
+    "Checking or savings account": 0.1111,
+    "Credit card": 0.1027,
+    "Money transfer, virtual currency, or money service": 0.0366,
+    "Prepaid card": 0.0
+  },
+  "example": {
+    "complaint_id": 22375079,
+    "entities": [
+      {
+        "label": "ACCOUNT_TYPE",
+        "text": "checking account",
+        "canonical": "checking account",
+        "start": 11,
+        "end": 27
+      },
+      {
+        "label": "ORG",
+        "text": "Chase",
+        "canonical": "chase",
+        "start": 33,
+        "end": 38
+      },
+      {
+        "label": "ACCOUNT_TYPE",
+        "text": "savings account",
+        "canonical": "savings account",
+        "start": 347,
+        "end": 362
+      },
+      {
+        "label": "ORG",
+        "text": "CapitalOne",
+        "canonical": "capitalone",
+        "start": 366,
+        "end": 376
+      },
+      {
+        "label": "ORG",
+        "text": "ACH",
+        "canonical": "ach",
+        "start": 471,
+        "end": 474
+      },
+      {
+        "label": "ORG",
+        "text": "ACH",
+        "canonical": "ach",
+        "start": 770,
+        "end": 773
+      },
+      {
+        "label": "ORG",
+        "text": "Chase",
+        "canonical": "chase",
+        "start": 2084,
+        "end": 2089
+      },
+      {
+        "label": "ACCOUNT_TYPE",
+        "text": "checking account",
+        "canonical": "checking account",
+        "start": 2425,
+        "end": 2441
+      }
+    ]
+  },
+  "evaluation": null
+}

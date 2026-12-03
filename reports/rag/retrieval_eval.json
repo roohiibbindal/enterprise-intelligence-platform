@@ -1,0 +1,134 @@
+{
+  "rows": [
+    {
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "rerank": false,
+      "chunks": 2088,
+      "index_seconds": 0.1,
+      "newly_indexed": 0,
+      "hit@1": 0.5,
+      "hit@3": 0.6333,
+      "hit@4": 0.6667,
+      "hit@10": 0.8667,
+      "mrr@10": 0.6053,
+      "questions": 30,
+      "ms_per_query": 204.7,
+      "misses_at_10": [
+        {
+          "id": "A05",
+          "question": "After reporting an error by phone, can the consumer be asked to confirm it in writing, and how soon?",
+          "top_result": "cfpb_supervision-and-examination-manual_efta-exam-procedures-incl-remittances_2019-03.pdf p. 69"
+        },
+        {
+          "id": "A17",
+          "question": "Can a lender turn down someone who answers a prescreened offer but fails other criteria such as debt-to-income?",
+          "top_result": "cfpb_supervision-and-examination-manual_tila-exam-procedures_2021-10.pdf p. 107"
+        },
+        {
+          "id": "A23",
+          "question": "Which mortgage loans are excluded from the ability-to-repay requirement?",
+          "top_result": "cfpb_supervision-and-examination-manual_tila-exam-procedures_2021-10.pdf p. 154"
+        },
+        {
+          "id": "A26",
+          "question": "What happens to trailing interest if a credit card balance is paid in full within 30 days of the balance disclosure?",
+          "top_result": "cfpb_supervision-and-examination-manual_tila-exam-procedures_2021-10.pdf p. 364"
+        }
+      ]
+    },
+    {
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "rerank": true,
+      "chunks": 2088,
+      "index_seconds": 0.1,
+      "newly_indexed": 0,
+      "hit@1": 0.6667,
+      "hit@3": 0.8,
+      "hit@4": 0.8667,
+      "hit@10": 0.8667,
+      "mrr@10": 0.7444,
+      "questions": 30,
+      "ms_per_query": 412.0,
+      "misses_at_10": [
+        {
+          "id": "A05",
+          "question": "After reporting an error by phone, can the consumer be asked to confirm it in writing, and how soon?",
+          "top_result": "cfpb_supervision-and-examination-manual_tila-exam-procedures_2021-10.pdf p. 170"
+        },
+        {
+          "id": "A17",
+          "question": "Can a lender turn down someone who answers a prescreened offer but fails other criteria such as debt-to-income?",
+          "top_result": "cfpb_supervision-and-examination-manual_tila-exam-procedures_2021-10.pdf p. 330"
+        },
+        {
+          "id": "A23",
+          "question": "Which mortgage loans are excluded from the ability-to-repay requirement?",
+          "top_result": "cfpb_supervision-and-examination-manual_tila-exam-procedures_2021-10.pdf p. 316"
+        },
+        {
+          "id": "A26",
+          "question": "What happens to trailing interest if a credit card balance is paid in full within 30 days of the balance disclosure?",
+          "top_result": "cfpb_supervision-and-examination-manual_tila-exam-procedures_2021-10.pdf p. 364"
+        }
+      ]
+    },
+    {
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "rerank": false,
+      "chunks": 2088,
+      "index_seconds": 0.4,
+      "newly_indexed": 0,
+      "hit@1": 0.6333,
+      "hit@3": 0.8333,
+      "hit@4": 0.8333,
+      "hit@10": 0.9333,
+      "mrr@10": 0.7354,
+      "questions": 30,
+      "ms_per_query": 50.5,
+      "misses_at_10": [
+        {
+          "id": "A08",
+          "question": "Must initial account disclosures explain how to stop a recurring electronic payment?",
+          "top_result": "cfpb_supervision-and-examination-manual_efta-exam-procedures-incl-remittances_2019-03.pdf p. 33"
+        },
+        {
+          "id": "A26",
+          "question": "What happens to trailing interest if a credit card balance is paid in full within 30 days of the balance disclosure?",
+          "top_result": "cfpb_supervision-and-examination-manual_tila-exam-procedures_2021-10.pdf p. 302"
+        }
+      ]
+    },
+    {
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "rerank": true,
+      "chunks": 2088,
+      "index_seconds": 0.4,
+      "newly_indexed": 0,
+      "hit@1": 0.7333,
+      "hit@3": 0.8667,
+      "hit@4": 0.9,
+      "hit@10": 0.9333,
+      "mrr@10": 0.8083,
+      "questions": 30,
+      "ms_per_query": 415.3,
+      "misses_at_10": [
+        {
+          "id": "A08",
+          "question": "Must initial account disclosures explain how to stop a recurring electronic payment?",
+          "top_result": "cfpb_supervision-and-examination-manual_efta-exam-procedures-incl-remittances_2019-03.pdf p. 45"
+        },
+        {
+          "id": "A26",
+          "question": "What happens to trailing interest if a credit card balance is paid in full within 30 days of the balance disclosure?",
+          "top_result": "cfpb_supervision-and-examination-manual_tila-exam-procedures_2021-10.pdf p. 364"
+        }
+      ]
+    }
+  ],
+  "best": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "rerank": true
+  },
+  "final_k": 4,
+  "top_k": 10
+}

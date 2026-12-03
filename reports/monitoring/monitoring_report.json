@@ -1,0 +1,814 @@
+{
+  "model": "logreg",
+  "trained_at_utc": "2026-12-02T14:47:18+00:00",
+  "threshold": 0.2227,
+  "baseline_pr_auc": 0.501,
+  "config": {
+    "experiment_name": "monitoring",
+    "psi_warn": 0.1,
+    "psi_alert": 0.25,
+    "psi_bins": 10,
+    "top_categories": 30,
+    "pr_auc_drop_alert": 0.05,
+    "calibration_gap_alert": 0.05,
+    "company_min_rows": 30,
+    "company_gap_alert": 0.25,
+    "label_delay_days": 15,
+    "min_completeness": 0.6
+  },
+  "windows": [
+    {
+      "name": "Mar 2026",
+      "start": "2026-03-01",
+      "end": "2026-03-31",
+      "rows": 18514,
+      "labelled": 18133,
+      "feature_psi": {
+        "word_count": 0.0161,
+        "redaction_count": 0.0087,
+        "product": 0.0028,
+        "sub_product": 0.0124,
+        "issue": 0.0176,
+        "sub_issue": 0.0233,
+        "company": 0.0264,
+        "state": 0.0038,
+        "tag_older_american": 0.0,
+        "tag_servicemember": 0.0
+      },
+      "score_psi": 0.0007,
+      "mean_score": 0.1641,
+      "flagged_share": 0.2785,
+      "metrics": {
+        "pr_auc": 0.548,
+        "roc_auc": 0.8396,
+        "brier": 0.103,
+        "precision": 0.4029,
+        "recall": 0.6975,
+        "f1": 0.5108,
+        "flagged_share": 0.2844,
+        "top20_capture": 0.566,
+        "base_rate": 0.1643,
+        "threshold": 0.2227
+      },
+      "calibration_gap": -0.0028,
+      "company_gaps": [
+        {
+          "company": "T.S. Holdings",
+          "rows": 89.0,
+          "predicted": 0.049,
+          "observed": 0.551,
+          "gap": 0.502
+        },
+        {
+          "company": "CAINE & WEINER COMPANY, INC.",
+          "rows": 78.0,
+          "predicted": 0.013,
+          "observed": 0.487,
+          "gap": 0.474
+        },
+        {
+          "company": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+          "rows": 121.0,
+          "predicted": 0.625,
+          "observed": 0.314,
+          "gap": -0.311
+        },
+        {
+          "company": "M&T BANK CORPORATION",
+          "rows": 46.0,
+          "predicted": 0.133,
+          "observed": 0.391,
+          "gap": 0.258
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "T.S. Holdings: observed 55% vs predicted 5% (89 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "CAINE & WEINER COMPANY, INC.: observed 49% vs predicted 1% (78 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "TRANSUNION INTERMEDIATE HOLDINGS, INC.: observed 31% vs predicted 62% (121 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "M&T BANK CORPORATION: observed 39% vs predicted 13% (46 complaints)"
+        }
+      ],
+      "completeness": 1.215,
+      "kind": "validation",
+      "status": "warn"
+    },
+    {
+      "name": "Apr 2026",
+      "start": "2026-04-01",
+      "end": "2026-04-30",
+      "rows": 18909,
+      "labelled": 18472,
+      "feature_psi": {
+        "word_count": 0.0329,
+        "redaction_count": 0.0078,
+        "product": 0.0078,
+        "sub_product": 0.023,
+        "issue": 0.0173,
+        "sub_issue": 0.0159,
+        "company": 0.058,
+        "state": 0.0043,
+        "tag_older_american": 0.0003,
+        "tag_servicemember": 0.0007
+      },
+      "score_psi": 0.0006,
+      "mean_score": 0.1664,
+      "flagged_share": 0.2871,
+      "metrics": {
+        "pr_auc": 0.5425,
+        "roc_auc": 0.8298,
+        "brier": 0.1053,
+        "precision": 0.3978,
+        "recall": 0.7026,
+        "f1": 0.5079,
+        "flagged_share": 0.2939,
+        "top20_capture": 0.5506,
+        "base_rate": 0.1664,
+        "threshold": 0.2227
+      },
+      "calibration_gap": -0.0035,
+      "company_gaps": [
+        {
+          "company": "T.S. Holdings",
+          "rows": 74.0,
+          "predicted": 0.046,
+          "observed": 0.568,
+          "gap": 0.522
+        },
+        {
+          "company": "CAINE & WEINER COMPANY, INC.",
+          "rows": 59.0,
+          "predicted": 0.014,
+          "observed": 0.475,
+          "gap": 0.46
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "T.S. Holdings: observed 57% vs predicted 5% (74 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "CAINE & WEINER COMPANY, INC.: observed 48% vs predicted 1% (59 complaints)"
+        }
+      ],
+      "completeness": 1.282,
+      "kind": "validation",
+      "status": "warn"
+    },
+    {
+      "name": "May 2026",
+      "start": "2026-05-01",
+      "end": "2026-05-31",
+      "rows": 15222,
+      "labelled": 14828,
+      "feature_psi": {
+        "word_count": 0.0293,
+        "redaction_count": 0.0142,
+        "product": 0.008,
+        "sub_product": 0.0219,
+        "issue": 0.0188,
+        "sub_issue": 0.0151,
+        "company": 0.0578,
+        "state": 0.0055,
+        "tag_older_american": 0.002,
+        "tag_servicemember": 0.0
+      },
+      "score_psi": 0.0026,
+      "mean_score": 0.1659,
+      "flagged_share": 0.2856,
+      "metrics": {
+        "pr_auc": 0.5002,
+        "roc_auc": 0.7564,
+        "brier": 0.1257,
+        "precision": 0.3991,
+        "recall": 0.6228,
+        "f1": 0.4865,
+        "flagged_share": 0.293,
+        "top20_capture": 0.4921,
+        "base_rate": 0.1878,
+        "threshold": 0.2227
+      },
+      "calibration_gap": 0.0182,
+      "company_gaps": [
+        {
+          "company": "CL Holdings LLC",
+          "rows": 257.0,
+          "predicted": 0.004,
+          "observed": 0.934,
+          "gap": 0.93
+        },
+        {
+          "company": "CAINE & WEINER COMPANY, INC.",
+          "rows": 58.0,
+          "predicted": 0.014,
+          "observed": 0.603,
+          "gap": 0.589
+        },
+        {
+          "company": "T.S. Holdings",
+          "rows": 69.0,
+          "predicted": 0.053,
+          "observed": 0.449,
+          "gap": 0.396
+        },
+        {
+          "company": "Atlanticus Services Corporation",
+          "rows": 39.0,
+          "predicted": 0.425,
+          "observed": 0.692,
+          "gap": 0.267
+        },
+        {
+          "company": "Spring Oaks Capital, LLC",
+          "rows": 42.0,
+          "predicted": 0.662,
+          "observed": 0.405,
+          "gap": -0.258
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "CL Holdings LLC: observed 93% vs predicted 0% (257 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "CAINE & WEINER COMPANY, INC.: observed 60% vs predicted 1% (58 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "T.S. Holdings: observed 45% vs predicted 5% (69 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "Atlanticus Services Corporation: observed 69% vs predicted 42% (39 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "Spring Oaks Capital, LLC: observed 40% vs predicted 66% (42 complaints)"
+        }
+      ],
+      "completeness": 0.999,
+      "kind": "test",
+      "status": "warn"
+    },
+    {
+      "name": "Jun 2026",
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "rows": 14760,
+      "labelled": 14309,
+      "feature_psi": {
+        "word_count": 0.0427,
+        "redaction_count": 0.0274,
+        "product": 0.0198,
+        "sub_product": 0.0289,
+        "issue": 0.0342,
+        "sub_issue": 0.0241,
+        "company": 0.0589,
+        "state": 0.0079,
+        "tag_older_american": 0.0056,
+        "tag_servicemember": 0.0001
+      },
+      "score_psi": 0.0025,
+      "mean_score": 0.1641,
+      "flagged_share": 0.2852,
+      "metrics": {
+        "pr_auc": 0.5021,
+        "roc_auc": 0.756,
+        "brier": 0.1291,
+        "precision": 0.4143,
+        "recall": 0.6278,
+        "f1": 0.4991,
+        "flagged_share": 0.2942,
+        "top20_capture": 0.491,
+        "base_rate": 0.1941,
+        "threshold": 0.2227
+      },
+      "calibration_gap": 0.0257,
+      "company_gaps": [
+        {
+          "company": "CL Holdings LLC",
+          "rows": 232.0,
+          "predicted": 0.004,
+          "observed": 0.931,
+          "gap": 0.927
+        },
+        {
+          "company": "T.S. Holdings",
+          "rows": 45.0,
+          "predicted": 0.051,
+          "observed": 0.733,
+          "gap": 0.682
+        },
+        {
+          "company": "CAINE & WEINER COMPANY, INC.",
+          "rows": 57.0,
+          "predicted": 0.013,
+          "observed": 0.632,
+          "gap": 0.618
+        },
+        {
+          "company": "Experian Information Solutions Inc.",
+          "rows": 127.0,
+          "predicted": 0.008,
+          "observed": 0.433,
+          "gap": 0.425
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "CL Holdings LLC: observed 93% vs predicted 0% (232 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "T.S. Holdings: observed 73% vs predicted 5% (45 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "CAINE & WEINER COMPANY, INC.: observed 63% vs predicted 1% (57 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "Experian Information Solutions Inc.: observed 43% vs predicted 1% (127 complaints)"
+        }
+      ],
+      "completeness": 1.001,
+      "kind": "test",
+      "status": "warn"
+    },
+    {
+      "name": "Jul 1-5",
+      "start": "2026-07-01",
+      "end": "2026-07-05",
+      "rows": 2387,
+      "labelled": 2314,
+      "feature_psi": {
+        "word_count": 0.0356,
+        "redaction_count": 0.0363,
+        "product": 0.032,
+        "sub_product": 0.0472,
+        "issue": 0.0599,
+        "sub_issue": 0.0606,
+        "company": 0.0917,
+        "state": 0.0253,
+        "tag_older_american": 0.0028,
+        "tag_servicemember": 0.0005
+      },
+      "score_psi": 0.005,
+      "mean_score": 0.1622,
+      "flagged_share": 0.2899,
+      "metrics": {
+        "pr_auc": 0.4901,
+        "roc_auc": 0.7541,
+        "brier": 0.1257,
+        "precision": 0.3916,
+        "recall": 0.6332,
+        "f1": 0.4839,
+        "flagged_share": 0.299,
+        "top20_capture": 0.493,
+        "base_rate": 0.185,
+        "threshold": 0.2227
+      },
+      "calibration_gap": 0.0182,
+      "company_gaps": [
+        {
+          "company": "CL Holdings LLC",
+          "rows": 42.0,
+          "predicted": 0.004,
+          "observed": 0.857,
+          "gap": 0.853
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "CL Holdings LLC: observed 86% vs predicted 0% (42 complaints)"
+        }
+      ],
+      "completeness": 0.971,
+      "kind": "unseen",
+      "status": "warn"
+    },
+    {
+      "name": "Jul 6-12",
+      "start": "2026-07-06",
+      "end": "2026-07-12",
+      "rows": 2913,
+      "labelled": 2815,
+      "feature_psi": {
+        "word_count": 0.032,
+        "redaction_count": 0.0466,
+        "product": 0.031,
+        "sub_product": 0.0515,
+        "issue": 0.0478,
+        "sub_issue": 0.0329,
+        "company": 0.0847,
+        "state": 0.0137,
+        "tag_older_american": 0.0052,
+        "tag_servicemember": 0.0058
+      },
+      "score_psi": 0.0034,
+      "mean_score": 0.1608,
+      "flagged_share": 0.275,
+      "metrics": {
+        "pr_auc": 0.5421,
+        "roc_auc": 0.7611,
+        "brier": 0.1273,
+        "precision": 0.4363,
+        "recall": 0.6254,
+        "f1": 0.514,
+        "flagged_share": 0.2842,
+        "top20_capture": 0.5072,
+        "base_rate": 0.1982,
+        "threshold": 0.2227
+      },
+      "calibration_gap": 0.0326,
+      "company_gaps": [
+        {
+          "company": "CL Holdings LLC",
+          "rows": 49.0,
+          "predicted": 0.004,
+          "observed": 0.98,
+          "gap": 0.975
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "CL Holdings LLC: observed 98% vs predicted 0% (49 complaints)"
+        }
+      ],
+      "completeness": 0.847,
+      "kind": "unseen",
+      "status": "warn"
+    },
+    {
+      "name": "Jul 13-19",
+      "start": "2026-07-13",
+      "end": "2026-07-19",
+      "rows": 2401,
+      "labelled": 2347,
+      "feature_psi": {
+        "word_count": 0.0477,
+        "redaction_count": 0.0333,
+        "product": 0.0304,
+        "sub_product": 0.0486,
+        "issue": 0.0611,
+        "sub_issue": 0.0392,
+        "company": 0.1246,
+        "state": 0.0243,
+        "tag_older_american": 0.0042,
+        "tag_servicemember": 0.0008
+      },
+      "score_psi": 0.0123,
+      "mean_score": 0.1755,
+      "flagged_share": 0.3099,
+      "metrics": {
+        "pr_auc": 0.5052,
+        "roc_auc": 0.7575,
+        "brier": 0.1324,
+        "precision": 0.4234,
+        "recall": 0.6688,
+        "f1": 0.5185,
+        "flagged_share": 0.317,
+        "top20_capture": 0.4862,
+        "base_rate": 0.2007,
+        "threshold": 0.2227
+      },
+      "calibration_gap": 0.0216,
+      "company_gaps": [
+        {
+          "company": "CL Holdings LLC",
+          "rows": 35.0,
+          "predicted": 0.003,
+          "observed": 0.971,
+          "gap": 0.968
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warn",
+          "check": "input drift",
+          "detail": "company PSI 0.125"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "CL Holdings LLC: observed 97% vs predicted 0% (35 complaints)"
+        }
+      ],
+      "completeness": 0.698,
+      "kind": "unseen",
+      "status": "warn"
+    },
+    {
+      "name": "Jul 20-26",
+      "start": "2026-07-20",
+      "end": "2026-07-26",
+      "rows": 834,
+      "labelled": 834,
+      "feature_psi": {
+        "word_count": 0.081,
+        "redaction_count": 0.0687,
+        "product": 0.1696,
+        "sub_product": 0.253,
+        "issue": 0.1849,
+        "sub_issue": 0.1324,
+        "company": 2.3212,
+        "state": 0.0341,
+        "tag_older_american": 0.0209,
+        "tag_servicemember": 0.0099
+      },
+      "score_psi": 0.1707,
+      "mean_score": 0.2016,
+      "flagged_share": 0.3681,
+      "metrics": {
+        "pr_auc": 0.4964,
+        "roc_auc": 0.799,
+        "brier": 0.1347,
+        "precision": 0.4072,
+        "recall": 0.7225,
+        "f1": 0.5208,
+        "flagged_share": 0.3681,
+        "top20_capture": 0.4855,
+        "base_rate": 0.2074,
+        "threshold": 0.2227
+      },
+      "calibration_gap": 0.0059,
+      "company_gaps": [],
+      "alerts": [
+        {
+          "level": "info",
+          "check": "completeness",
+          "provisional": "yes",
+          "detail": "only 24% of the usual daily volume: the source has not published all complaints for these days yet (fast responders arrive first)"
+        },
+        {
+          "level": "info",
+          "check": "input drift",
+          "detail": "product PSI 0.170",
+          "provisional": "yes"
+        },
+        {
+          "level": "info",
+          "check": "input drift",
+          "detail": "sub_product PSI 0.253",
+          "provisional": "yes"
+        },
+        {
+          "level": "info",
+          "check": "input drift",
+          "detail": "issue PSI 0.185",
+          "provisional": "yes"
+        },
+        {
+          "level": "info",
+          "check": "input drift",
+          "detail": "sub_issue PSI 0.132",
+          "provisional": "yes"
+        },
+        {
+          "level": "info",
+          "check": "input drift",
+          "detail": "company PSI 2.321",
+          "provisional": "yes"
+        },
+        {
+          "level": "info",
+          "check": "score drift",
+          "detail": "score PSI 0.171 vs validation",
+          "provisional": "yes"
+        }
+      ],
+      "completeness": 0.242,
+      "kind": "unseen",
+      "status": "provisional"
+    },
+    {
+      "name": "Jul 27-29",
+      "start": "2026-07-27",
+      "end": "2026-07-29",
+      "rows": 422,
+      "labelled": 422,
+      "feature_psi": {
+        "word_count": 0.0906,
+        "redaction_count": 0.0668,
+        "product": 0.2652,
+        "sub_product": 0.562,
+        "issue": 0.3702,
+        "sub_issue": 0.25,
+        "company": 2.4772,
+        "state": 0.0957,
+        "tag_older_american": 0.0346,
+        "tag_servicemember": 0.0173
+      },
+      "score_psi": 0.1125,
+      "mean_score": 0.1991,
+      "flagged_share": 0.3649,
+      "metrics": {
+        "pr_auc": 0.5398,
+        "roc_auc": 0.8613,
+        "brier": 0.1099,
+        "precision": 0.4026,
+        "recall": 0.8052,
+        "f1": 0.5368,
+        "flagged_share": 0.3649,
+        "top20_capture": 0.5714,
+        "base_rate": 0.1825,
+        "threshold": 0.2227
+      },
+      "calibration_gap": -0.0166,
+      "company_gaps": [],
+      "alerts": [
+        {
+          "level": "info",
+          "check": "completeness",
+          "provisional": "yes",
+          "detail": "only 29% of the usual daily volume: the source has not published all complaints for these days yet (fast responders arrive first)"
+        },
+        {
+          "level": "info",
+          "check": "input drift",
+          "detail": "product PSI 0.265",
+          "provisional": "yes"
+        },
+        {
+          "level": "info",
+          "check": "input drift",
+          "detail": "sub_product PSI 0.562",
+          "provisional": "yes"
+        },
+        {
+          "level": "info",
+          "check": "input drift",
+          "detail": "issue PSI 0.370",
+          "provisional": "yes"
+        },
+        {
+          "level": "info",
+          "check": "input drift",
+          "detail": "sub_issue PSI 0.250",
+          "provisional": "yes"
+        },
+        {
+          "level": "info",
+          "check": "input drift",
+          "detail": "company PSI 2.477",
+          "provisional": "yes"
+        },
+        {
+          "level": "info",
+          "check": "score drift",
+          "detail": "score PSI 0.113 vs validation",
+          "provisional": "yes"
+        }
+      ],
+      "completeness": 0.286,
+      "kind": "unseen",
+      "status": "provisional"
+    },
+    {
+      "name": "Jul 1-19 (complete)",
+      "start": "2026-07-01",
+      "end": "2026-07-19",
+      "rows": 7701,
+      "labelled": 7476,
+      "feature_psi": {
+        "word_count": 0.0356,
+        "redaction_count": 0.0351,
+        "product": 0.0279,
+        "sub_product": 0.0413,
+        "issue": 0.0473,
+        "sub_issue": 0.0359,
+        "company": 0.0735,
+        "state": 0.0117,
+        "tag_older_american": 0.0041,
+        "tag_servicemember": 0.002
+      },
+      "score_psi": 0.0029,
+      "mean_score": 0.1658,
+      "flagged_share": 0.2905,
+      "metrics": {
+        "pr_auc": 0.5128,
+        "roc_auc": 0.7578,
+        "brier": 0.1284,
+        "precision": 0.4182,
+        "recall": 0.6417,
+        "f1": 0.5064,
+        "flagged_share": 0.2991,
+        "top20_capture": 0.4942,
+        "base_rate": 0.1949,
+        "threshold": 0.2227
+      },
+      "calibration_gap": 0.0247,
+      "company_gaps": [
+        {
+          "company": "CL Holdings LLC",
+          "rows": 126.0,
+          "predicted": 0.004,
+          "observed": 0.937,
+          "gap": 0.933
+        },
+        {
+          "company": "T.S. Holdings",
+          "rows": 32.0,
+          "predicted": 0.05,
+          "observed": 0.969,
+          "gap": 0.919
+        },
+        {
+          "company": "Experian Information Solutions Inc.",
+          "rows": 59.0,
+          "predicted": 0.008,
+          "observed": 0.356,
+          "gap": 0.348
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "CL Holdings LLC: observed 94% vs predicted 0% (126 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "T.S. Holdings: observed 97% vs predicted 5% (32 complaints)"
+        },
+        {
+          "level": "warn",
+          "check": "company concept drift",
+          "detail": "Experian Information Solutions Inc.: observed 36% vs predicted 1% (59 complaints)"
+        }
+      ],
+      "completeness": 0.825,
+      "kind": "decision",
+      "status": "warn"
+    }
+  ],
+  "decision_window": "Jul 1-19 (complete)",
+  "reference_score_bins": {
+    "inner_edges": [
+      0.0054,
+      0.012758,
+      0.025861,
+      0.045701,
+      0.079629,
+      0.134153,
+      0.207807,
+      0.305612,
+      0.447425
+    ],
+    "shares": [
+      0.100019,
+      0.099992,
+      0.099992,
+      0.099992,
+      0.099992,
+      0.100019,
+      0.099992,
+      0.099992,
+      0.099992,
+      0.100019
+    ]
+  },
+  "recommendation": "Watch: overall performance holds, but some companies' outcomes no longer match the model. Review those companies; retraining on recent months would absorb the change.",
+  "live": {
+    "records": 0,
+    "first": null,
+    "last": null,
+    "by_kind": {},
+    "alerts": []
+  }
+}

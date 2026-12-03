@@ -1,0 +1,126 @@
+{
+  "summary": {
+    "briefs": 10,
+    "prompt_version": "brief-v1",
+    "model": "qwen3.5:2b",
+    "all_four_sections": 10,
+    "with_citation": 8,
+    "with_invalid_citation": 0,
+    "with_unverified_number": 0,
+    "with_weak_citation": 4,
+    "routed_correctly": 8,
+    "median_seconds": 43.65
+  },
+  "rows": [
+    {
+      "complaint_id": 22375079,
+      "routed_correctly": true,
+      "sections_present": 4,
+      "citations": 2,
+      "invalid_citations": 0,
+      "unverified_numbers": [],
+      "weak_citations": 2,
+      "seconds": 58.7,
+      "actual_response": "Closed with explanation"
+    },
+    {
+      "complaint_id": 23579931,
+      "routed_correctly": true,
+      "sections_present": 4,
+      "citations": 0,
+      "invalid_citations": 0,
+      "unverified_numbers": [],
+      "weak_citations": 0,
+      "seconds": 37.8,
+      "actual_response": "Closed with explanation"
+    },
+    {
+      "complaint_id": 23280566,
+      "routed_correctly": true,
+      "sections_present": 4,
+      "citations": 2,
+      "invalid_citations": 0,
+      "unverified_numbers": [],
+      "weak_citations": 0,
+      "seconds": 38.6,
+      "actual_response": "Closed with non-monetary relief"
+    },
+    {
+      "complaint_id": 22453690,
+      "routed_correctly": true,
+      "sections_present": 4,
+      "citations": 3,
+      "invalid_citations": 0,
+      "unverified_numbers": [],
+      "weak_citations": 2,
+      "seconds": 55.9,
+      "actual_response": "Closed with explanation"
+    },
+    {
+      "complaint_id": 23434086,
+      "routed_correctly": true,
+      "sections_present": 4,
+      "citations": 2,
+      "invalid_citations": 0,
+      "unverified_numbers": [],
+      "weak_citations": 1,
+      "seconds": 43.2,
+      "actual_response": "Closed with explanation"
+    },
+    {
+      "complaint_id": 23050295,
+      "routed_correctly": true,
+      "sections_present": 4,
+      "citations": 2,
+      "invalid_citations": 0,
+      "unverified_numbers": [],
+      "weak_citations": 0,
+      "seconds": 53.5,
+      "actual_response": "Closed with explanation"
+    },
+    {
+      "complaint_id": 23097069,
+      "routed_correctly": false,
+      "sections_present": 4,
+      "citations": 0,
+      "invalid_citations": 0,
+      "unverified_numbers": [],
+      "weak_citations": 0,
+      "seconds": 33.1,
+      "actual_response": "Closed with explanation"
+    },
+    {
+      "complaint_id": 23098501,
+      "routed_correctly": false,
+      "sections_present": 4,
+      "citations": 2,
+      "invalid_citations": 0,
+      "unverified_numbers": [],
+      "weak_citations": 0,
+      "seconds": 48.1,
+      "actual_response": "Closed with monetary relief"
+    },
+    {
+      "complaint_id": 22289243,
+      "routed_correctly": true,
+      "sections_present": 4,
+      "citations": 2,
+      "invalid_citations": 0,
+      "unverified_numbers": [],
+      "weak_citations": 0,
+      "seconds": 44.0,
+      "actual_response": "Closed with explanation"
+    },
+    {
+      "complaint_id": 23295718,
+      "routed_correctly": true,
+      "sections_present": 4,
+      "citations": 2,
+      "invalid_citations": 0,
+      "unverified_numbers": [],
+      "weak_citations": 3,
+      "seconds": 43.3,
+      "actual_response": "Closed with monetary relief"
+    }
+  ]
+}

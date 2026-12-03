@@ -1,0 +1,199 @@
+# Project configuration: paths, data window, splits, training limits.
+# Secrets and machine-specific values live in .env, not here.
+# Relative paths are resolved against the repository root.
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  labels_dir: data/labels
+  documents_dir: data/documents
+  artifacts_dir: artifacts
+  reports_dir: reports
+  logs_dir: logs
+
+data:
+  # CFPB Consumer Complaint Database Narratives Archive (FOIA reading room).
+  # Each export is one ZIP holding one CSV of every complaint in the period;
+  # the narrative is filled only for consented complaints.
+  archive_base_url: https://files.consumerfinance.gov/f/documents/
+  archive_files:
+    - CCDB_Export_13_September_2025_through_October_2025.zip
+    - CCDB_Export_14_November_2025_through_December_2025.zip
+    - CCDB_Export_15_January_2026_through_February_2026.zip
+    - CCDB_Export_16_March_2026.zip
+    - CCDB_Export_17_April_2026.zip
+    - CCDB_Export_18_May_2026.zip
+    - CCDB_Export_19_June_2026.zip
+    - CCDB_Export_20_July_2026.zip
+
+  # Time-based split on "Date received" (inclusive bounds).
+  # Train < validation < test < production stream; no overlap allowed.
+  splits:
+    train:      { start: 2025-09-01, end: 2026-02-28 }
+    validation: { start: 2026-03-01, end: 2026-04-30 }
+    test:       { start: 2026-05-01, end: 2026-06-30 }
+    prod_stream: { start: 2026-07-01, end: 2026-07-31 }
+
+  # Scope: the assistant serves banks, lenders and collectors. Credit-reporting
+  # complaints are ~94% about the three credit bureaus, and their narratives almost
+  # vanish from the archive after Dec 2025 (about 70% of narratives in Sep-Dec 2025,
+  # about 4% from Jan 2026), so keeping them would make train and test different
+  # populations. Measured in Milestone 3; see reports/data/data_report.md.
+  exclude_products:
+    - Credit reporting or other personal consumer reports
+
+  # Narratives with fewer real words than this (ignoring XXXX redactions) are
+  # dropped as uninformative.
+  min_informative_words: 5
+
+  # 8 GB RAM setting: cap rows used for model training (sampled with the seed,
+  # stratified by month). Validation/test are never down-sampled.
+  max_train_rows: 60000
+  csv_chunk_rows: 100000
+  random_seed: 42
+  download_timeout_seconds: 300
+
+ml:
+  # MLflow experiment and the registry name of the deployed model.
+  experiment_name: relief-classifier
+  registered_model_name: relief-classifier
+  # Decision threshold: the highest threshold on VALIDATION that still catches this
+  # share of relief cases (triage use: missing a relief case costs more than a review).
+  target_recall: 0.70
+  # Company coverage. Every company with at least min_category_count training complaints
+  # gets its own column / embedding; rarer and new companies share "other". Set
+  # top_company_count to a number to also cap how many companies are kept.
+  # Milestone 5 measured this: capping at the top 50 companies cost logistic regression
+  # about 0.06 test PR-AUC (0.443 vs 0.501) because company history is a strong signal.
+  top_company_count: null
+  min_category_count: 20
+  tfidf:
+    min_df: 5
+    ngram_max: 2
+    # Linear models handle a wide sparse vocabulary well. Tree models get a smaller one:
+    # faster, and each SHAP explanation then points to a readable word or phrase.
+    linear_max_features: 30000
+    tree_max_features: 3000
+  # Random-search trials per model (each trial = one fit on train, scored on validation).
+  search_iterations:
+    logreg: 6
+    random_forest: 3
+    lightgbm: 8
+  shap_sample_rows: 2000
+  n_jobs: -1
+
+dl:
+  # Text input for the PyTorch model:
+  #   learned : TF-IDF-weighted bag of word embeddings learned with the task (fast on CPU)
+  #   minilm  : the same, plus frozen all-MiniLM-L6-v2 sentence embeddings (cached on disk;
+  #             the first encoding took about 36 min for 127k narratives on a 2-core CPU)
+  text_encoder: learned
+  sentence_model: sentence-transformers/all-MiniLM-L6-v2
+  sentence_max_seq_length: 128
+  embed_batch_size: 64
+  vocab_max_features: 30000
+  text_embedding_dim: 64
+  category_max_embedding_dim: 16
+  hidden_sizes: [256, 64]
+  dropout: 0.3
+  batch_size: 512
+  learning_rate: 0.002
+  weight_decay: 0.0001
+  max_epochs: 15
+  early_stopping_patience: 3
+  torch_threads: 0  # 0 = let PyTorch decide
+
+nlp:
+  # Product routing (task B): narrative text only -> product team.
+  router_experiment_name: product-router
+  router_max_features: 30000
+  # Search space for each linear router, scored on validation macro-F1. "balanced"
+  # up-weights small product teams (prepaid card, debt management), which plain training
+  # under-served (test recall about 0.3 in the first run).
+  router_c_grid: [0.3, 1.0, 3.0, 10.0]
+  router_class_weights: [null, balanced]
+  spacy_model: en_core_web_sm
+  # Narratives sampled from the TEST split for hand-labelling entities.
+  ner_label_sample: 50
+
+rag:
+  # Public CFPB Supervision and Examination Manual procedures (US government works).
+  # Downloaded to data/documents/starter/ by scripts/download_corpus.py and checked
+  # against these SHA-256 hashes. Your own PDF/DOCX/TXT files go in data/documents/.
+  starter_corpus:
+    - file: cfpb_supervision-and-examination-manual_efta-exam-procedures-incl-remittances_2019-03.pdf
+      sha256: ee7865cb028566254392e8ff545c9072051be1e118e233ae82508e59d1a0aeff
+    - file: cfpb_fair-debt-collection-practices-act-fdcpa-procedures_2022-12.pdf
+      sha256: fa11d29b2bcb54da31a4bef82f30b7bf0deaaa06ee70cf3d66ad71ad32256f02
+    - file: 102012_cfpb_fair-credit-reporting-act-fcra_procedures.pdf
+      sha256: 6e9d2e8cbc24e5d83819f6d149768adfb5356ee4d94ed11598051d6be10c6705
+    - file: cfpb_supervision-and-examination-manual_tila-exam-procedures_2021-10.pdf
+      sha256: dc0b79b757d8b4adc55300fb91fb66cc8f2e016d028ae0908d16ee40c31480ca
+    - file: cfpb_unfair-deceptive-abusive-acts-practices-udaaps_procedures_2023-09.pdf
+      sha256: 6e329fe7dbc8ce6cc692663bc84e6b9b86d58cafaa3579c00133257290a68ef2
+  starter_base_url: https://files.consumerfinance.gov/f/documents/
+
+  # Chunking: chunks never cross a page, so every chunk cites exactly one page. Size is
+  # counted in the embedding model's own tokens: 240 leaves room for the special tokens
+  # inside MiniLM's 256-token window (bge-small allows 512).
+  chunk_tokens: 240
+  chunk_overlap_tokens: 40
+  min_chunk_words: 15
+
+  # Embedding model for documents and questions (benchmarked in Milestone 7).
+  embedding_model: BAAI/bge-small-en-v1.5
+  # bge models expect this instruction in front of questions (not documents).
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  embed_batch_size: 32
+
+  # Retrieval: take the top_k most similar chunks, rerank them with a cross-encoder,
+  # keep final_k for the answer.
+  top_k: 10
+  rerank: true
+  reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  final_k: 4
+
+llm:
+  # Which provider and model are machine settings in .env (LLM_PROVIDER, LLM_MODEL ...).
+  # These are generation settings shared by every provider.
+  temperature: 0.0        # deterministic answers, so evaluation runs are repeatable
+  seed: 7
+  max_tokens: 350         # an answer is meant to be short; stops runaway generation
+  context_tokens: 4096    # Ollama num_ctx: system prompt + 4 passages + question fit easily
+  think: false            # thinking models (qwen3.5) reason before answering: too slow on CPU
+  keep_alive: 10m         # keep the model in memory between questions
+  refusal_text: "The documents do not answer this question."
+
+api:
+  # Host, port and the optional API key are machine settings in .env (API_HOST, API_PORT,
+  # API_KEY). These limits protect a single-process service on a laptop.
+  max_upload_mb: 25
+  max_question_chars: 1000
+  max_narrative_chars: 20000
+  # Predictions are appended here for monitoring (Milestone 11). Narratives are NOT stored:
+  # only a hash, the length and the model outputs.
+  prediction_log: predictions.jsonl
+
+monitoring:
+  experiment_name: monitoring
+  # Population Stability Index thresholds (common industry convention):
+  # < 0.10 stable, 0.10-0.25 moderate shift (watch), > 0.25 significant shift (act).
+  psi_warn: 0.10
+  psi_alert: 0.25
+  psi_bins: 10                  # quantile bins for numeric features
+  top_categories: 30            # e.g. the 30 largest companies; the rest become "other"
+  # Performance alerts (need outcomes; in production they arrive weeks later).
+  pr_auc_drop_alert: 0.05       # absolute drop vs the test period
+  calibration_gap_alert: 0.05   # |mean predicted - observed relief rate|
+  company_min_rows: 30
+  company_gap_alert: 0.25
+  # Companies answer CFPB complaints within about 15 days, so labelled performance always
+  # lags; drift checks on inputs and scores work immediately.
+  label_delay_days: 15
+  # The CFPB publishes a complaint once the company has responded (or after ~15 days), so
+  # the newest days of any download are incomplete and over-represent fast responders.
+  # A period with less than this share of the usual daily volume is marked provisional:
+  # its alerts are shown for information and do not drive the recommendation.
+  min_completeness: 0.6
+

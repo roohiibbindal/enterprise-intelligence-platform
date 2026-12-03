@@ -1,0 +1,82 @@
+# Enterprise Intelligence Platform: API + web interface in containers.
+#
+#   docker compose up -d --build        build (first time ~10 min) and start
+#   docker compose down                 stop
+#
+# Models, data, the document index, reports and logs come from this project folder, so
+# train/ingest on Windows first (or inside the container) and the containers use them.
+#
+# The LLM: by default the containers use the Ollama app already running on your computer
+# (host.docker.internal). On a machine with more RAM you can run Ollama in Docker instead:
+#   set EIP_DOCKER_LLM_URL=http://ollama:11434
+#   docker compose --profile ollama up -d --build
+#
+# Values from your .env that the containers use: LLM_PROVIDER, LLM_MODEL,
+# LLM_TIMEOUT_SECONDS, LLM_API_KEY, API_KEY. Network addresses are set here on purpose:
+# "localhost" inside a container means the container itself.
+
+x-common: &common
+  image: eip:latest
+  volumes:
+    - ./data:/app/data
+    - ./artifacts:/app/artifacts
+    - ./reports:/app/reports
+    - ./logs:/app/logs
+    - hf-cache:/home/app/.cache/huggingface
+  environment: &env
+    LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+    LLM_MODEL: ${LLM_MODEL:-qwen3.5:2b}
+    LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-300}
+    LLM_API_KEY: ${LLM_API_KEY:-}
+    LLM_BASE_URL: ${EIP_DOCKER_LLM_URL:-http://host.docker.internal:11434}
+    API_KEY: ${API_KEY:-}
+    API_URL: http://api:8000
+    # MLflow stores absolute folder paths, so a store written on Windows (C:\p1\...) cannot
+    # be written to from Linux containers. Runs started inside Docker get their own store.
+    MLFLOW_TRACKING_URI: sqlite:///artifacts/mlflow-docker.db
+  extra_hosts:
+    - "host.docker.internal:host-gateway"  # needed on Linux; Docker Desktop has it built in
+  restart: unless-stopped
+
+services:
+  api:
+    <<: *common
+    build: .   # only this service builds; ui reuses the same image (one build, half the memory)
+    command: ["python", "scripts/run_api.py", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"   # only this computer can reach it
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  ui:
+    <<: *common
+    pull_policy: never   # the image is built locally by the api service, never downloaded
+    command: ["python", "scripts/run_ui.py", "--address", "0.0.0.0", "--port", "8501", "--no-browser"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama:latest
+    environment:
+      LLAMA_ARG_CACHE_RAM: "0"   # see docs/milestone_08_rag_llm.md (memory growth)
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
+  ollama-models:
