@@ -13,10 +13,10 @@ evaluation. Every number below was measured; nothing is illustrative.
 
 
 ## Demo video
-Uploading EIP_Demo_Roohii_Bbindal.mp4…
 
 
-![Complaint triage screen](docs/images/ui_triage.png)
+https://github.com/user-attachments/assets/fe250e74-e172-414a-8472-bc264dcb96b7
+
 
 ## What it does
 
