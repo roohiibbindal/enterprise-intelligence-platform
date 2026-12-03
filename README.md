@@ -11,6 +11,11 @@ local LLM, a FastAPI service, a Streamlit UI, MLflow, monitoring and Docker, bui
 **real public data** (CFPB complaints, Sep 2025 – Jul 2026) with a strict time-based
 evaluation. Every number below was measured; nothing is illustrative.
 
+
+## Demo video
+Uploading EIP_Demo_Roohii_Bbindal.mp4…
+
+
 ![Complaint triage screen](docs/images/ui_triage.png)
 
 ## What it does
