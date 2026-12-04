@@ -8,7 +8,7 @@ monitors itself for drift. Everything runs on a laptop CPU, offline, with free m
 
 It combines classical ML, a PyTorch model, NLP, retrieval-augmented generation with a
 local LLM, a FastAPI service, a Streamlit UI, MLflow, monitoring and Docker, built on
-**real public data** (CFPB complaints, Sep 2025 – Jul 2026) with a strict time-based
+**real public data** (CFPB complaints, Sep 2025 - Jul 2026) with a strict time-based
 evaluation. Every number below was measured; nothing is illustrative.
 
 
