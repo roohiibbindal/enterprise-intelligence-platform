@@ -105,7 +105,7 @@ See [docs/milestone_12_docker.md](docs/milestone_12_docker.md).
 | [M9 API](docs/milestone_09_api.md) | FastAPI service, errors, uploads, API key |
 | [M10 UI](docs/milestone_10_ui.md) | Streamlit interface |
 | [M11 Monitoring](docs/milestone_11_monitoring.md) | Drift, performance, live traffic, MLflow |
-| [M12 Docker](docs/milestone_12_docker.md) | Containers, CI, publishing to GitHub |
+| [M12 Docker](docs/milestone_12_docker.md) | Containers, CI |
 
 ## Repository layout
 
