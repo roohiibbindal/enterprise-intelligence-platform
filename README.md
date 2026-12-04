@@ -63,7 +63,6 @@ design decisions behind them: [docs/architecture.md](docs/architecture.md).
 ## Quick start (Windows, Command Prompt)
 
 Requires Python 3.12, Git and, for answers and briefs, [Ollama](https://ollama.com/download).
-Each step is explained, with expected output, in the milestone guides.
 
 ```bat
 py -3.12 -m venv .venv
