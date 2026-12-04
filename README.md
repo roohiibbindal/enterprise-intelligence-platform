@@ -36,10 +36,7 @@ are in [`reports/`](reports/) and the milestone guides.
 
 ## Architecture
 
-![Architecture overview](docs/images/overview.png)
-
-More diagrams (request flow, case brief, training protocol, Docker deployment) and the
-design decisions behind them: [docs/architecture.md](docs/architecture.md).
+![Architecture overview](overview.png)
 
 ## Things this project gets right
 
