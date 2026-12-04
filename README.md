@@ -3,7 +3,7 @@
 An AI assistant for the complaint-operations and compliance team of a US financial
 institution. It scores incoming consumer complaints for the chance they end in relief,
 routes them to the right product team, pulls out the key facts, answers questions from
-regulation manuals with page citations, and drafts a case brief for the analyst — then
+regulation manuals with page citations, and drafts a case brief for the analyst - then
 monitors itself for drift. Everything runs on a laptop CPU, offline, with free models.
 
 It combines classical ML, a PyTorch model, NLP, retrieval-augmented generation with a
