@@ -88,25 +88,6 @@ run_app.bat
 docker compose up -d --build
 ```
 
-See [docs/milestone_12_docker.md](docs/milestone_12_docker.md).
-
-## Documentation
-
-| Guide | Topic |
-| --- | --- |
-| [Architecture](docs/architecture.md) | Diagrams and design decisions |
-| [M2 Setup](docs/milestone_02_setup.md) | Python, virtual environment, VS Code |
-| [M3 Data](docs/milestone_03_data.md) | CFPB download, cleaning, leakage guard, time split, EDA |
-| [M4 ML](docs/milestone_04_ml.md) | Relief-risk models, threshold, SHAP, MLflow registry |
-| [M5 Deep learning](docs/milestone_05_dl.md) | PyTorch model, early stopping, MiniLM variant |
-| [M6 NLP](docs/milestone_06_nlp.md) | Product router, entity extractor, labelling tool |
-| [M7 Retrieval](docs/milestone_07_retrieval.md) | Loading, chunking, embeddings, ChromaDB, reranking, Hit@k |
-| [M8 RAG + LLM](docs/milestone_08_rag_llm.md) | Model choice, cited answers, refusals, case briefs, evaluation |
-| [M9 API](docs/milestone_09_api.md) | FastAPI service, errors, uploads, API key |
-| [M10 UI](docs/milestone_10_ui.md) | Streamlit interface |
-| [M11 Monitoring](docs/milestone_11_monitoring.md) | Drift, performance, live traffic, MLflow |
-| [M12 Docker](docs/milestone_12_docker.md) | Containers, CI |
-
 ## Repository layout
 
 | Path | Contents |
@@ -124,9 +105,7 @@ See [docs/milestone_12_docker.md](docs/milestone_12_docker.md).
 
 ## Tech stack
 
-Python 3.12 · pandas · scikit-learn · LightGBM · SHAP · PyTorch · spaCy ·
-sentence-transformers · ChromaDB · Ollama · FastAPI · Pydantic · Streamlit · Altair ·
-MLflow · Docker · GitHub Actions · pytest · ruff.
+Python 3.12 · pandas · NumPy · SciPy · PyArrow (Parquet) · Jupyter · scikit-learn · LightGBM · PyTorch · SHAP · spaCy · Hugging Face sentence-transformers · BGE embeddings (bge-small-en-v1.5) · cross-encoder reranking (MiniLM) · ChromaDB · Ollama · Qwen 3.5 (local LLM) · pypdf · python-docx · FastAPI · Uvicorn · Pydantic · httpx · Streamlit · Altair · Matplotlib · MLflow (tracking + model registry) · SQLite · Docker · Docker Compose · GitHub Actions (CI/CD) · pytest · pytest-cov · ruff · YAML · Git
 
 `requirements.txt` pins every dependency for Python 3.12 on Windows and Linux, with the
 CPU-only build of PyTorch; regenerate it with the `uv pip compile` command at the top of
