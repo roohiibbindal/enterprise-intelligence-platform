@@ -1,7 +1,4 @@
 """Enterprise Intelligence Platform: the analyst's web interface.
-
-Start the API first (python scripts\\run_api.py), then: python scripts\\run_ui.py
-The UI calls the API for everything; it loads no models itself.
 """
 
 from __future__ import annotations
