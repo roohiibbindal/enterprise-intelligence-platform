@@ -3,7 +3,7 @@
 An AI assistant for the complaint-operations and compliance team of a US financial
 institution. It scores incoming consumer complaints for the chance they end in relief,
 routes them to the right product team, pulls out the key facts, answers questions from
-regulation manuals with page citations, and drafts a case brief for the analyst — then
+regulation manuals with page citations, and drafts a case brief for the analyst - then
 monitors itself for drift. Everything runs on a laptop CPU, offline, with free models.
 
 It combines classical ML, a PyTorch model, NLP, retrieval-augmented generation with a
@@ -96,16 +96,6 @@ docker compose up -d --build
 | `Dockerfile`, `docker-compose.yml` | Container image and the API + UI stack |
 | `.github/workflows/ci.yml` | Lint, tests and Docker build on every push |
 | `data/`, `artifacts/`, `logs/` | Generated locally; not committed |
-
-## Tech stack
-
-Python 3.12 · pandas · scikit-learn · LightGBM · SHAP · PyTorch · spaCy ·
-sentence-transformers · ChromaDB · Ollama · FastAPI · Pydantic · Streamlit · Altair ·
-MLflow · Docker · GitHub Actions · pytest · ruff.
-
-`requirements.txt` pins every dependency for Python 3.12 on Windows and Linux, with the
-CPU-only build of PyTorch; regenerate it with the `uv pip compile` command at the top of
-`requirements.in`.
 
 ## License
 
